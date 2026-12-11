@@ -1,6 +1,7 @@
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 
 const navLinks = [
+  ['/admin/orders', 'Orders'],
   ['/admin/visits', 'Visits'],
   ['/admin/dashboard', 'Messages'],
   ['/admin/gallery', 'Gallery'],

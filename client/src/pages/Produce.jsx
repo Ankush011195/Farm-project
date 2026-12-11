@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import PreOrderForm from './PreOrderForm'
 
-// public/ folder ki photos ke naam yaha badal do
+// public/ folder  photos ke naam yaha bdlne 
 const HERO_IMG = '/Farmwide.jpg'
 const PHOTO_TOMATO = '/Cluster.jpeg'
 

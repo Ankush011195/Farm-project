@@ -17,6 +17,7 @@ import Journal from './pages/Journal'
 import VisitRegister from './pages/VisitRegister'
 import Privacy from './pages/Privacy'
 import VisitAdmin from './pages/admin/VisitAdmin'
+import OrderAdmin from './pages/admin/OrderAdmin'
 
 function Layout() {
   const location = useLocation()
@@ -41,6 +42,7 @@ function Layout() {
         <Route path='/admin/dashboard' element={<Dashboard />} />
         <Route path='/admin/gallery' element={<ManageGallery />} />
         <Route path='/admin/visits' element={<VisitAdmin />} />
+        <Route path='/admin/orders' element={<OrderAdmin />} />
       </Routes>
       {!isAdminPage && <Footer />}
       {!isAdminPage && <WhatsAppButton />}
