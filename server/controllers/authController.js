@@ -28,9 +28,10 @@ export const register = async (req, res) => {
 
 export const login = async (req, res) => {
   try {
-    const { email, password } = req.body
+   const email = String(req.body.email || '').trim()
+const { password } = req.body
 
-    const admin = await Admin.findOne({ email })
+const admin = await Admin.findOne({ email }).collation({ locale: 'en', strength: 2 })
     if (!admin) {
       return res.status(400).json({ message: 'Invalid credentials' })
     }

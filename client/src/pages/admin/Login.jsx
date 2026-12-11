@@ -17,12 +17,16 @@ function Login() {
     try {
       setLoading(true)
       setError('')
-      const res = await axios.post('/auth/login', formData)
-      localStorage.setItem('token', res.data.token)
-      navigate('/admin/visits')
-    } catch (err) {
-      setError('Email ya password galat hai')
-    } finally {
+    const res = await axios.post('/auth/login', { ...formData, email: formData.email.trim() })
+localStorage.setItem('token', res.data.token)
+navigate('/admin/visits')
+} catch (err) {
+  if (err.response) {
+    setError('Email ya password galat hai')
+  } else {
+    setError('Server se connect nahi ho paa raha, thodi der baad try karo')
+  }
+} finally {
       setLoading(false)
     }
   }
@@ -41,6 +45,9 @@ function Login() {
             type='email'
             name='email'
             placeholder='Email address'
+            autoCapitalize='none'
+autoCorrect='off'
+spellCheck={false}
             value={formData.email}
             onChange={handleChange}
             required
@@ -50,6 +57,9 @@ function Login() {
             type='password'
             name='password'
             placeholder='Password'
+            autoCapitalize='none'
+autoCorrect='off'
+spellCheck={false}
             value={formData.password}
             onChange={handleChange}
             required
