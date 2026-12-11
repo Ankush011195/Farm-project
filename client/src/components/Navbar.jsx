@@ -9,7 +9,7 @@ const links = [
   ['/farmacy-standard', 'The Farmacy Standard', 'Five promises we prove'],
   ['/produce', 'Produce', 'For homes, stores and hotels'],
   ['/grow-with-us', 'Grow with Us', 'Academy and partner farms'],
-  ['/journal', 'Journal', 'Notes from the rows'],
+  // ['/journal', 'Journal', 'Notes from the rows'],
   ['/connect', 'Contact', 'Talk to our team'],
 ]
 // Desktop navbar me Contact nahi dikhta (client ke design ke hisaab se), wo "Order produce" button se khulta hai

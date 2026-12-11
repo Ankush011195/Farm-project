@@ -9,8 +9,10 @@ import authRoutes from './routes/auth.js'
 import galleryRoutes from './routes/gallery.js'
 import contactRoutes from './routes/contact.js'
 import visitRoutes from './routes/visits.js'
+import orderRoutes from './routes/orders.js'
 
 const app = express()
+app.set('trust proxy', 1)
 app.use(cors())
 app.use(express.json())
 
@@ -26,6 +28,7 @@ app.use('/api/auth', authRoutes)
 app.use('/api/gallery', galleryRoutes)
 app.use('/api/contact', contactRoutes)
 app.use('/api/visits', visitRoutes)
+app.use('/api/orders', orderRoutes)
 
 
 app.get('/', (req, res) => {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const HERO_IMG = '/Canada-farm.jpg'
+const ONTARIO_IMG = '/Canada-farm.jpg'
 
 const wrap = 'mx-auto w-full max-w-[1140px] px-6 md:px-10'
 const eyebrow = 'text-[11px] font-bold uppercase tracking-[3px] text-[#8A6420]'
@@ -21,13 +22,13 @@ const lessons = [
 ]
 
 const specs = [
-  ['Location', 'Machhipur, Kharar, Mohali'],
-  ['Protected area', '8,000 sq m'],
+  ['Location', 'Mohali , Punjab'],
+  ['Protected area', '10,000 sq m'],
   ['Structure', 'Naturally ventilated polyhouse'],
   ['Growing medium', 'Cocopeat grow bags'],
   ['Nutrition', 'Automated drip fertigation'],
-  ['Crops', 'English cucumber, bell pepper'],
-  ['First harvest', '[Feb 2027]'],
+  ['Crops', 'English cucumber'],
+  ['First harvest', '[Dec 2026]'],
 ]
 
 const steps = [
@@ -77,10 +78,10 @@ export default function OurFarms() {
       <section className={sec}>
         <div className={`${wrap} ${two}`}>
           <div className={`${col} lg:flex-1 lg:min-w-0`}>
-            <span className={eyebrow}>Ontario, Canada</span>
+            <span className={eyebrow}>LONDON, ONTARIO</span>
             <h2 className={h2}>The proving ground</h2>
             <p className={p}>
-              For more than fifteen years, Navi has grown high-wire tomatoes, cucumbers and peppers in a commercial glass greenhouse in St. Thomas, Ontario. The produce goes to some of Canada's largest grocery chains, where every crate is inspected, every input is recorded and food-safety audits are not optional.
+              For more than seven years, Navi has grown high-wire tomatoes, cucumbers and peppers in a commercial glass greenhouse in London, Ontario. The produce goes to some of Canada's largest grocery chains, where every crate is inspected, every input is recorded and food-safety audits are not optional.
             </p>
             <p className={p}>That is the school Farmacy comes from.</p>
             <div className="flex flex-wrap gap-2">
@@ -89,7 +90,7 @@ export default function OurFarms() {
               ))}
             </div>
           </div>
-          <img src={HERO_IMG} alt="Ontario greenhouse from above" className={photo} />
+          <img src={ONTARIO_IMG} alt="Ontario greenhouse from above" className={photo} />
         </div>
       </section>
 
@@ -113,7 +114,7 @@ export default function OurFarms() {
             <span className={eyebrow}>Mohali, Punjab</span>
             <h2 className={h2}>Home soil, new standard</h2>
             <p className={p}>
-              In Village Machhipur, Block Kharar, we built an 8,000 sq m naturally ventilated polyhouse from the ground up. Cucumber and bell pepper grow in cocopeat bags, fed drop by drop through computer-controlled fertigation, and run on the same playbook as Ontario.
+              In Mohali ,Punjab , we built an 10,000 sq m naturally ventilated polyhouse from the ground up. Cucumber and bell pepper grow in cocopeat bags, fed drop by drop through computer-controlled fertigation, and run on the same playbook as Ontario.
             </p>
             <div>
               {specs.map(([k, v]) => (
@@ -125,9 +126,7 @@ export default function OurFarms() {
             </div>
           </div>
           {/* Punjab farm ki photo mile to ye div hata kar <img className={photo} src="/punjab-farm.jpg" alt="Machhipur polyhouse" /> lagao */}
-          <div className="flex h-[230px] items-center justify-center rounded-[22px] bg-[#D9E6BF] p-5 text-center text-[13px] font-semibold text-[#3F5A22] md:h-[340px] lg:h-[440px] lg:flex-1 lg:min-w-0">
-            [Drone shot: Structure 1, Machhipur]
-          </div>
+         <img className={photo} src="/Farmwide.jpg" alt="Machhipur polyhouse" /> 
         </div>
       </section>
 

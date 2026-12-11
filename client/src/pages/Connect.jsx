@@ -21,15 +21,14 @@ const doors = [
   ['Buy for my store, hotel or restaurant', 'Trade prices, volumes, documents', "Hi Farmacy, I'd like a trade price list for my business."],
   ['Farmacy Academy', 'Training batches and fees', "Hi Farmacy, I'd like to know about the next Academy batch and fees."],
   ['Become a partner farm', 'Land, setup and partnership', "Hi Farmacy, I'd like to talk about becoming a partner farm."],
-  ['Media and collaborations', 'Press, creators, brands', "Hi Farmacy, I'd like to discuss a media or collaboration idea."],
+  ['Media and collaborations', 'Press, Podcasts , brands', "Hi Farmacy, I'd like to discuss a media or collaboration idea."],
 ]
 
 const direct = [
   ['WhatsApp', '+91 96146 00086'],
   ['Email', 'Thinkwithnavi@gmail.com'],
-  ['Office hours', '[Mon–Sat, 9 am–6 pm IST]'],
-  ['Punjab', 'Village Machhipur, Block Kharar, Mohali'],
-  ['Canada', 'St. Thomas, Ontario'],
+  ['Punjab', 'Mohali, Punjab'],
+  ['Canada', 'London, Ontario'],
 ]
 
 function Connect() {

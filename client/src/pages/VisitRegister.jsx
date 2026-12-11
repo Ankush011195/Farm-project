@@ -13,11 +13,11 @@ const btnLine = 'flex h-[54px] items-center justify-center rounded-[27px] border
 
 const farms = [
   { id: 'punjab', title: 'Visit Farmacy Punjab', desc: 'Machhipur, Kharar, Mohali' },
-  { id: 'ontario', title: 'Visit our Ontario greenhouse', desc: 'St. Thomas, Canada' },
+  { id: 'ontario', title: 'Visit our Ontario greenhouse', desc: 'London Ontario, Canada' },
   { id: 'navi', title: 'Meet Navi', desc: 'In person or by video call' },
 ]
 const purposes = ['Buying produce (home)', 'Buying for business', 'Partner farm / polyhouse setup', 'Farmacy Academy training', 'Investment or business', 'Media or collaboration', 'School or college group', 'Personal or family visit', 'Other']
-const modes = ['In person at Machhipur', 'Video call']
+const modes = ['In person at Mohali', 'Video call']
 const sizes = ['Just me', '2–5', '6–15', '16 or more']
 const slots = ['Morning, 9–12', 'Afternoon, 2–5']
 const yesNo = ['No', 'Yes']

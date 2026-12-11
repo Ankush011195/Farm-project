@@ -1,5 +1,5 @@
 
-const HERO_IMG = '/all.jpeg'
+const HERO_IMG = '/standard-hero.jpg'
 const REPORT_PDF = '/reports/latest-lab-report.pdf'
 
 const wrap = 'mx-auto w-full max-w-[1140px] px-6 md:px-10'
@@ -120,13 +120,12 @@ export default function Standard() {
               </div>
             ))}
           </div>
-          <a
-            href={REPORT_PDF}
-            download
-            className="flex h-[54px] items-center justify-center rounded-[27px] border border-[#17261C] px-7 text-[15px] font-semibold text-[#17261C] md:w-fit"
-          >
-            Download latest report (PDF)
-          </a>
+         <button
+  disabled
+  className="flex h-[54px] cursor-not-allowed items-center justify-center rounded-[27px] border border-[#CFC4AD] px-7 text-[15px] font-semibold text-[#8C8574] md:w-fit"
+>
+  Report to be announced
+</button>
         </div>
       </section>
     </main>

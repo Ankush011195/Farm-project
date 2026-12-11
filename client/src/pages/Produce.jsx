@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
+import PreOrderForm from './PreOrderForm'
 
 // public/ folder ki photos ke naam yaha badal do
-const HERO_IMG = '/all.jpeg'
+const HERO_IMG = '/Farmwide.jpg'
 const PHOTO_TOMATO = '/Cluster.jpeg'
 
 const wrap = 'mx-auto w-full max-w-[1140px] px-6 md:px-10'
@@ -14,19 +15,21 @@ const col = 'flex flex-col gap-[22px]'
 // image: null rakhoge to hari placeholder box dikhega (placeholderText uske andar likha jaayega)
 const punjab = [
   {
-    tag: 'Punjab · Season from [Feb 2027]',
-    name: 'English Cucumber',
-    text: 'Seedless, thin-skinned and crisp. Eat it straight, no peeling needed. Grown from premium European seed.',
-    image: null,
-    placeholder: '[Cucumber, sliced and whole]',
-    rows: [
-      ['Pack', '[500 g / 1 kg / 5 kg crate]'],
-      ['Best for', 'Salads, raita, juicing'],
-      ['Shelf life', '[7–10 days chilled]'],
-    ],
-  },
+  tag: 'Punjab · Season from Dec 2026',
+  name: 'English Cucumber',
+  text: 'Seedless, thin-skinned and crisp. Eat it straight, no peeling needed. Grown from premium European seed.',
+  image: '/Cucumberclose.jpg',
+  placeholder: '[Cucumber, sliced and whole]',
+  rows: [
+    ['Price', '₹85/kg (was ₹130)'],
+    ['Size', '17–20 cm · 150–180 g each'],
+    ['Best for', 'Salads, kachumber, raita, juices'],
+    ['Shelf life', '[7–10 days chilled]'],
+  ],
+  cta: { label: 'Pre-order cucumber', href: '#pre-order' },
+},
   {
-    tag: 'Punjab · Season from [Feb 2027]',
+    tag: 'Punjab · Coming soon',
     name: 'Coloured Bell Peppers',
     text: 'Red and yellow, thick-walled and naturally sweet. The grade premium hotels and retailers ask for.',
     image: null,
@@ -53,7 +56,7 @@ const canada = {
 const steps = [
   ['1', 'Harvested at first light', 'Picked in the cool of the morning for peak freshness.'],
   ['2', 'Graded and packed on the farm', 'Every pack coded to its structure and harvest date.'],
-  ['3', 'Delivered the same day', 'Straight to you, no middlemen, no cold-store months.'],
+  ['3', 'Delivered fresh', 'Straight to you, no middlemen, no cold-store months.'],
 ]
 
 // Table jaisi rows (label ek side, value dusri side)
@@ -72,13 +75,12 @@ function Rows({ rows }) {
 
 // Ek product ka card. wide = desktop pe photo left, text right
 function ProductCard({ item, wide }) {
-  const imgSize = wide ? 'lg:h-auto lg:min-h-[320px] lg:w-1/2' : 'lg:h-[240px]'
+const imgSize = wide ? 'lg:aspect-auto lg:min-h-[320px] lg:w-1/2' : ''
   return (
     <article className={`flex flex-col overflow-hidden rounded-3xl bg-[#EDE6D8] ${wide ? 'lg:flex-row' : ''}`}>
-      {item.image ? (
-        <img src={item.image} alt={item.name} className={`h-[220px] w-full object-cover ${imgSize}`} />
+      {item.image ? (<img src={item.image} alt={item.name} className={`aspect-[4/3] w-full object-cover ${imgSize}`} />
       ) : (
-        <div className={`flex h-[220px] w-full items-center justify-center bg-[#D9E6BF] p-5 text-center text-[13px] font-semibold text-[#3F5A22] ${imgSize}`}>
+        <div className={`flex h-[386px] w-full items-center justify-center bg-[#D9E6BF] p-5 text-center text-[13px] font-semibold text-[#3F5A22] ${imgSize}`}>
           {item.placeholder}
         </div>
       )}
@@ -87,6 +89,11 @@ function ProductCard({ item, wide }) {
         <h3 className="font-['Fraunces',Georgia,serif] text-[26px] font-normal leading-tight">{item.name}</h3>
         <p className="text-[15px] leading-[1.7] text-[#4A5248]">{item.text}</p>
         <Rows rows={item.rows} />
+        {item.cta && (
+  <a href={item.cta.href} className="mt-2 flex h-[50px] items-center justify-center rounded-[25px] bg-[#17261C] px-7 text-[15px] font-bold text-[#F5F1E8] no-underline hover:opacity-90 md:w-fit">
+    {item.cta.label}
+  </a>
+)}
       </div>
     </article>
   )
@@ -115,7 +122,7 @@ function Produce() {
       <section className={sec}>
         <div className={`${wrap} ${col}`}>
           <span className={eyebrow}>Grown in Punjab</span>
-          <h2 className={h2}>Available from our Machhipur farm</h2>
+          <h2 className={h2}>Available from our Mohali farm</h2>
           <div className="grid gap-[22px] md:grid-cols-2 lg:gap-7">
             {punjab.map((item) => (
               <ProductCard key={item.name} item={item} />
@@ -132,6 +139,7 @@ function Produce() {
           <p className="text-[13px] leading-[1.7] text-[#4A5248]">Ontario produce is sold in Canada only.</p>
         </div>
       </section>
+      <PreOrderForm />
 
       {/* HOW TO BUY */}
       <section className={`${sec} bg-[#17261C]`}>

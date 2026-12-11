@@ -32,7 +32,7 @@ function Home() {
             </FadeIn>
             <FadeIn delay={0.3}>
               <p className='text-base md:text-lg text-[#E6E0D2] leading-relaxed mb-9'>
-                Clean, residue-tested vegetables grown with 15 years of
+                Clean, residue-tested vegetables grown with 7 years of
                 Canadian greenhouse expertise. Now growing in Punjab, for
                 Punjab.
               </p>
@@ -47,7 +47,7 @@ function Home() {
                 </Link>
               </div>
             </FadeIn>
-            <p className='mt-6 text-xs text-[#BDB6A6]'>Pictured: our Ontario greenhouse, St. Thomas</p>
+            <p className='mt-6 text-xs text-[#BDB6A6]'>Pictured: our greenhouse in London, Ontario</p>
           </div>
 
           {/* Proof card — desktop only, floats over hero image */}
@@ -57,11 +57,11 @@ function Home() {
                 THE PROOF
               </span>
               <div className='flex justify-between items-baseline border-b border-[#DCD2BE] pb-3.5'>
-                <span className="font-['Fraunces',_serif] text-[34px]">15+</span>
+                <span className="font-['Fraunces',_serif] text-[34px]">7+</span>
                 <span className='text-[13px] text-[#4A5248] w-[170px] text-right'>years in commercial greenhouses</span>
               </div>
               <div className='flex justify-between items-baseline border-b border-[#DCD2BE] pb-3.5'>
-                <span className="font-['Fraunces',_serif] text-[34px]">8,000</span>
+                <span className="font-['Fraunces',_serif] text-[34px]">10,000</span>
                 <span className='text-[13px] text-[#4A5248] w-[170px] text-right'>sq m under protection in Punjab</span>
               </div>
               <div className='flex justify-between items-baseline'>
@@ -77,9 +77,9 @@ function Home() {
       <section className='md:hidden bg-[#17261C] px-6 py-9'>
         <div className='grid grid-cols-2 gap-x-4 gap-y-7'>
           {[
-            ['15+', 'Years running commercial greenhouses in Canada'],
+            ['7+', 'Years running commercial greenhouses in Canada'],
             ['2', 'Countries, one growing standard'],
-            ['8,000', 'Square metres under protection in Punjab'],
+            ['10,000', 'Square metres under protection in Punjab'],
             ['A-grade', 'Quality proven with major Canadian grocery chains'],
           ].map(([num, label]) => (
             <div key={label} className='flex flex-col gap-1.5'>
@@ -100,7 +100,7 @@ function Home() {
               <em className='italic'>trust.</em>
             </h2>
             <p className='text-base text-[#4A5248] leading-relaxed'>
-              We spent 15 years growing for Canada's strictest buyers. Every
+              We spent 7 years growing for Canada's strictest buyers. Every
               crate audited, every input recorded. Farmacy brings that same
               discipline home to Punjab, so the food on your family's table
               is grown with the care a pharmacy gives medicine.
@@ -149,10 +149,10 @@ function Home() {
                 className='w-full h-52 object-cover'
               />
               <div className='p-6 flex flex-col gap-3'>
-                <p className='text-[11px] tracking-[3px] font-bold text-[#8A6420]'>ONTARIO, CANADA · WHERE WE LEARNED</p>
+                <p className='text-[11px] tracking-[3px] font-bold text-[#8A6420]'>LONDON, ONTARIO · WHERE WE LEARNED</p>
                 <h3 className="font-['Fraunces',_serif] text-2xl text-[#17261C]">The proving ground</h3>
                 <p className='text-sm text-[#4A5248] leading-relaxed'>
-                  A commercial glass greenhouse in St. Thomas growing
+                  A commercial glass greenhouse in London, Ontario growing
                   high-wire tomatoes, cucumbers and peppers for major
                   Canadian retailers. This is where our systems were built
                   and tested at scale.
@@ -168,23 +168,25 @@ function Home() {
           <FadeIn delay={0.1} direction='up'>
             <article className='bg-[#F5F1E8] rounded-3xl overflow-hidden h-full'>
               <div className='h-52 bg-[#D9E6BF] flex items-center justify-center p-6'>
-                <p className='text-sm font-semibold text-[#3F5A22] text-center'>
-                  [Drone shot: Structure 1, Machhipur, crop in full growth]
-                </p>
+              <img
+                src='/Punjabfarm.jpg'
+                alt='Ontario greenhouse from above'
+                className='w-full h-52 object-cover'
+              />
               </div>
               <div className='p-6 flex flex-col gap-3'>
                 <p className='text-[11px] tracking-[3px] font-bold text-[#8A6420]'>MOHALI, PUNJAB · WHERE WE BELONG</p>
                 <h3 className="font-['Fraunces',_serif] text-2xl text-[#17261C]">Home soil, new standard</h3>
                 <p className='text-sm text-[#4A5248] leading-relaxed'>
-                  An 8,000 sq m naturally ventilated polyhouse in Village
-                  Machhipur, Kharar. Cucumber and bell pepper grown on
+                  An 10,000 sq m naturally ventilated polyhouse in Mohali,
+                  Punjab. Cucumber grown on
                   cocopeat with computer-controlled fertigation, run on the
                   same playbook as Ontario.
                 </p>
                 <div className='flex flex-wrap gap-2 pt-1'>
                   <span className='px-3.5 py-2 rounded-2xl border border-[#CFC4AD] text-xs font-semibold'>Soilless cocopeat</span>
                   <span className='px-3.5 py-2 rounded-2xl border border-[#CFC4AD] text-xs font-semibold'>Precision fertigation</span>
-                  <span className='px-3.5 py-2 rounded-2xl border border-[#CFC4AD] text-xs font-semibold'>First harvest [Feb 2027]</span>
+                  <span className='px-3.5 py-2 rounded-2xl border border-[#CFC4AD] text-xs font-semibold'>First harvest [Dec 2026]</span>
                 </div>
               </div>
             </article>
@@ -271,16 +273,16 @@ function Home() {
               </div>
               <div className='flex flex-col gap-1'>
                 <span className='text-[10px] tracking-[2px] font-bold text-[#6B6455]'>GROWN AT</span>
-                <span className='text-sm font-semibold text-[#17261C]'>Structure 1, Machhipur</span>
+                <span className='text-sm font-semibold text-[#17261C]'>Structure 1, Mohali,Punjab</span>
               </div>
               <div className='flex flex-col gap-1'>
                 <span className='text-[10px] tracking-[2px] font-bold text-[#6B6455]'>FIELD TO PACK</span>
                 <span className='text-sm font-semibold text-[#17261C]'>Under 6 hours</span>
               </div>
             </div>
-            <Link to='/farmacy-standard' className='h-12 rounded-3xl bg-[#17261C] text-[#F5F1E8] flex items-center justify-center text-sm font-semibold no-underline hover:opacity-90'>
-              View lab report
-            </Link>
+           <div className='h-12 rounded-3xl bg-[#17261C]/40 text-[#F5F1E8] flex items-center justify-center text-sm font-semibold cursor-not-allowed select-none'>
+  Lab report coming soon
+</div>
           </div>
           <p className='text-xs text-[#A9A293] mt-3'>Example of a batch page. Details shown are illustrative.</p>
         </FadeIn>
@@ -297,9 +299,8 @@ function Home() {
 
         <div className='grid grid-cols-1 md:grid-cols-3 gap-4 mb-8'>
           {[
-            { label: 'PUNJAB', name: 'English Cucumber', text: 'Seedless, thin-skinned, crisp. No peeling needed.', bg: '#D9E6BF', img: null },
-            { label: 'PUNJAB', name: 'Coloured Bell Peppers', text: 'Red and yellow, thick-walled, sweet. Hotel and retail grade.', bg: '#D9E6BF', img: null },
-            { label: 'ONTARIO', name: 'Greenhouse Tomatoes', text: 'On-the-vine, beefsteak and Roma, grown for Canadian retail.', bg: null, img: '/Canada-farm.jpg' },
+            { label: 'PUNJAB', name: 'English Cucumber', text: 'Seedless, thin-skinned, crisp. No peeling needed.', bg: '#D9E6BF', img: '/Cucumber.webp' },
+            { label: 'LONDON ONTARIO', name: 'Greenhouse Tomatoes', text: 'On-the-vine, beefsteak and Roma, grown for Canadian retail.', bg: null, img: '/Beef.jpeg' },
           ].map((item) => (
             <FadeIn key={item.name} direction='up'>
               <article className='bg-[#EDE6D8] rounded-[22px] overflow-hidden flex md:flex-col h-full'>
@@ -393,24 +394,35 @@ function Home() {
         </FadeIn>
       </section>
 
-      {/* Founder */}
-      <section className='bg-[#17261C] px-6 md:px-[72px] py-18 md:py-28'>
-        <FadeIn>
-          <div className='w-[88px] h-[88px] rounded-full bg-[#2C3D30] flex items-center justify-center mb-6'>
-            <span className='text-[10px] font-semibold text-[#C9DE9E] text-center'>[Navi portrait]</span>
-          </div>
-          <p className="font-['Fraunces',_serif] text-xl md:text-2xl leading-relaxed text-[#F5F1E8] max-w-2xl mb-5">
-            "I spent fifteen years learning how the world's best greenhouses
-            work. Farmacy is how I bring that home, first to my own village,
-            then to every farmer ready to grow with us."
-          </p>
-          <div className='flex flex-col gap-1'>
-            <span className='text-sm font-bold text-[#F5F1E8]'>Navpreet (Navi) Pandher</span>
-            <span className='text-[13px] text-[#BDB6A6]'>Founder · Greenhouse grower, Ontario &amp; Punjab</span>
-          </div>
-        </FadeIn>
-      </section>
+     {/* Founder */}
+<section className='bg-[#17261C] px-6 md:px-[72px] py-18 md:py-28'>
+  <div className='flex flex-col md:flex-row md:items-center gap-8 md:gap-16 lg:gap-24 w-full'>
 
+    {/* Photo */}
+   <div className='w-[220px] md:w-[320px] lg:w-[380px] shrink-0'>
+  <FadeIn direction='up'>
+    <img src='/founder-pic.jpeg' alt='Navpreet Singh Pandher' className='w-full aspect-[4/5] object-cover object-top rounded-3xl' />
+  </FadeIn>
+</div>
+
+    {/* Text */}
+    <FadeIn delay={0.15} direction='up'>
+      <div className='flex flex-col gap-6 md:gap-7'>
+        <p className='text-[11px] tracking-[3px] font-bold text-[#C9DE9E]'>THE FOUNDER</p>
+        <p className="font-['Fraunces',_serif] text-xl md:text-[30px] lg:text-[38px] leading-snug text-[#F5F1E8]">
+          "I spent seven years learning how the world's best greenhouses
+          work. Farmacy is how I bring that home, first to my own village,
+          then to every farmer ready to grow with us."
+        </p>
+        <div className='flex flex-col gap-1'>
+          <span className='text-base md:text-lg font-bold text-[#F5F1E8]'>Navpreet Singh Pandher</span>
+          <span className='text-sm md:text-base text-[#BDB6A6]'>Founder · Greenhouse grower, Ontario &amp; Punjab</span>
+        </div>
+      </div>
+    </FadeIn>
+
+  </div>
+</section>
       {/* Contact doors */}
       <section id='contact' className='bg-[#F5F1E8] px-6 md:px-[72px] py-18 md:py-28'>
         <FadeIn>

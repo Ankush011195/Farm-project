@@ -8,7 +8,7 @@ const pages = [
   ['/farmacy-standard', 'The Farmacy Standard'],
   ['/produce', 'Produce'],
   ['/grow-with-us', 'Grow with Us'],
-  ['/journal', 'Journal'],
+  // ['/journal', 'Journal'],
   ['/connect', 'Contact'],
   [VISIT, 'Request a visit'],
   ['/privacy', 'Privacy'],
@@ -58,8 +58,8 @@ function Footer() {
 
         {/* Address */}
         <div className="flex flex-col gap-1.5 text-[13px] leading-[1.6]">
-          <span>Village Machhipur, Block Kharar, District Mohali, Punjab</span>
-          <span>St. Thomas, Ontario, Canada</span>
+          <span>Mohali, Punjab</span>
+          <span>London, Ontario, Canada</span>
           <span>FSSAI Lic. No. [ ]</span>
           <span>Farm visits by approved registration only. No walk-ins.</span>
         </div>

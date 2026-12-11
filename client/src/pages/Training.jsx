@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 // Jab visit-register page ban jaye to yaha uska path daal do (abhi Contact pe jaata hai)
 const VISIT = '/visit'
+const HERO_IMG = '/all.jpeg'
 
 const wrap = 'mx-auto w-full max-w-[1140px] px-6 md:px-10'
 const eyebrow = 'text-[11px] font-bold uppercase tracking-[3px] text-[#8A6420]'
@@ -14,9 +15,9 @@ const btnDark = 'flex h-[54px] items-center justify-center rounded-[27px] bg-[#1
 const btnLine = 'flex h-[54px] items-center justify-center rounded-[27px] border border-[#17261C] px-7 text-[15px] font-semibold text-[#17261C] no-underline md:w-fit'
 
 const academy = [
-  { length: '1 day', title: 'Polyhouse Foundations', text: 'Is protected farming right for your land and budget? Structures, costs, subsidies and realistic returns.', who: 'Landowners, first-time growers' },
-  { length: '[5] days', title: 'Hydroponic Grower Program', text: 'Hands-on in the rows: fertigation, EC and pH, crop training, scouting, harvest and hygiene.', who: 'Growers and farm managers' },
-  { length: '1 day', title: 'Farm Business & Costing', text: 'Labour planning, input costing, packaging and selling. Run your farm like a business.', who: 'Owners and investors' },
+  { title: 'Polyhouse Foundations', text: 'Is protected farming right for your land and budget? Structures, costs, subsidies and realistic returns.', who: 'Landowners, first-time growers' },
+  { title: 'Hydroponic Grower Program', text: 'Hands-on in the rows: fertigation, EC and pH, crop training, scouting, harvest and hygiene.', who: 'Growers and farm managers' },
+  { title: 'Farm Business & Costing', text: 'Labour planning, input costing, packaging and selling. Run your farm like a business.', who: 'Owners and investors' },
 ]
 
 const partnerSteps = [
@@ -59,8 +60,18 @@ function Training() {
   return (
     <main className="bg-[#F5F1E8] font-['Manrope','Helvetica_Neue',sans-serif] text-[#17261C]">
       {/* HERO (photo lagani ho to section me relative aur img absolute inset-0 jod dena, jaisa Produce me hai) */}
-      <section className="flex min-h-[500px] items-end bg-[#17261C] md:min-h-[560px] lg:min-h-[620px]">
-        <div className={`${wrap} flex flex-col gap-[18px] pb-11 lg:pb-20`}>
+      <section className="relative flex min-h-[500px] items-end overflow-hidden bg-[#17261C] md:min-h-[560px] lg:min-h-[620px]">
+          <img src={HERO_IMG} alt="" className="absolute inset-0 h-full w-full object-cover" />
+{/* <video
+  src="/produce.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  poster="/training-hero.jpg"
+  className="absolute inset-0 h-full w-full object-cover"
+/>      <div className="absolute inset-0 bg-[#0F1A13]/[0.64]" /> */}
+      <div className={`${wrap} relative z-10 flex flex-col gap-[18px] pb-11 lg:pb-20`}>
           <span className={`${eyebrow} !text-[#C9DE9E]`}>Grow with us</span>
           <h1 className="font-['Fraunces',Georgia,serif] text-[44px] font-normal leading-[1.05] text-[#F5F1E8] md:text-[60px] lg:text-[76px]">
             We don't just grow food.<br />
@@ -93,14 +104,13 @@ function Training() {
           <div className="grid gap-[22px] lg:grid-cols-3 lg:gap-7">
             {academy.map((c) => (
               <div key={c.title} className="flex flex-col gap-2.5 rounded-[20px] bg-[#F5F1E8] p-[22px] lg:p-7">
-                <span className={eyebrow}>{c.length}</span>
                 <h3 className="font-['Fraunces',serif] text-[22px] font-normal leading-tight">{c.title}</h3>
                 <p className="text-[15px] leading-[1.7] text-[#4A5248]">{c.text}</p>
-                <Rows rows={[['For', c.who], ['Fee', '[₹ ]'], ['Next batch', '[Date]']]} />
+                <Rows rows={[['For', c.who]]} />
               </div>
             ))}
           </div>
-          <Link to="/connect" className={btnDark}>Register interest in Academy</Link>
+          <Link to="/connect" className={btnDark}>Pre-registration in Academy</Link>
         </div>
       </section>
 
@@ -126,7 +136,7 @@ function Training() {
         </div>
       </section>
 
-      {/* WHO WE PARTNER WITH */}
+      {/* WHO WE PARTNER WITH
       <section className={sec}>
         <div className={`${wrap} ${col} lg:grid lg:grid-cols-2 lg:gap-[72px]`}>
           <div className={col}>
@@ -140,7 +150,7 @@ function Training() {
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* QUESTIONS */}
       <section className={`${sec} bg-[#EDE6D8]`}>

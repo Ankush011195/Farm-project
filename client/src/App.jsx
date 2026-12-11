@@ -32,7 +32,7 @@ function Layout() {
         <Route path='/produce' element={<Produce />} />
         <Route path="/Ourfarms" element={<OurFarms />} />
         <Route path="/farmacy-standard" element={<Standard />} />
-        <Route path="/journal" element={<Journal />} />
+        {/* <Route path="/journal" element={<Journal />} /> */}
         <Route path="/visit" element={<VisitRegister />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path='/connect' element={<Connect />} />
