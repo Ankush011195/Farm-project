@@ -141,45 +141,6 @@ function Produce() {
       </section>
       <PreOrderForm />
 
-      {/* HOW TO BUY */}
-      <section className={`${sec} bg-[#17261C]`}>
-        <div className={`${wrap} ${col}`}>
-          <span className={`${eyebrow} !text-[#C9DE9E]`}>How to buy</span>
-          <h2 className={`${h2} text-[#F5F1E8]`}>Two ways to get Farmacy</h2>
-          <div className="grid gap-[22px] md:grid-cols-2 lg:gap-7">
-            <div className="flex flex-col gap-2.5 rounded-[20px] bg-[#F5F1E8] p-[22px] lg:p-8">
-              <span className={eyebrow}>For your home</span>
-              <h3 className="font-['Fraunces',serif] text-[22px] font-normal leading-tight">The Farmacy Box</h3>
-              <p className="text-[15px] leading-[1.7] text-[#4A5248]">
-                A weekly box of fresh Farmacy vegetables, delivered on a fixed day. Pause or cancel any time.
-              </p>
-              <Rows rows={[['Delivery', '[Mohali, Chandigarh, Panchkula]'], ['Price', '[₹ per box]']]} />
-              <Link to="/connect" className="mt-3 flex h-[54px] items-center justify-center rounded-[27px] bg-[#17261C] text-[15px] font-bold text-[#F5F1E8] no-underline hover:opacity-90">
-                Subscribe on WhatsApp
-              </Link>
-            </div>
-
-            <div className="flex flex-col gap-2.5 rounded-[20px] bg-[#F5F1E8] p-[22px] lg:p-8">
-              <span className={eyebrow}>For business</span>
-              <h3 className="font-['Fraunces',serif] text-[22px] font-normal leading-tight">Retail, hotels and restaurants</h3>
-              <p className="text-[15px] leading-[1.7] text-[#4A5248]">
-                Consistent grade, reliable weekly volumes and full traceability for your buyers and auditors.
-              </p>
-              <Rows
-                rows={[
-                  ['Minimum order', '[__ kg / week]'],
-                  ['Grading', 'Size and colour graded'],
-                  ['Documents', 'Batch codes, lab reports'],
-                ]}
-              />
-              <Link to="/connect" className="mt-3 flex h-[54px] items-center justify-center rounded-[27px] border border-[#17261C] text-[15px] font-semibold text-[#17261C] no-underline">
-                Request a trade price list
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* FROM OUR ROWS TO YOUR TABLE */}
       <section className={sec}>
         <div className={`${wrap} ${col}`}>

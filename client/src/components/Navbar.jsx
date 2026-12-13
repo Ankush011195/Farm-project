@@ -57,7 +57,7 @@ function Navbar() {
 
         {/* Desktop button */}
         <Link
-          to="/connect"
+          to="/produce"
           className="hidden h-11 items-center rounded-full bg-[#17261C] px-6 text-sm font-bold text-[#F5F1E8] no-underline hover:opacity-90 lg:flex"
         >
           Order produce

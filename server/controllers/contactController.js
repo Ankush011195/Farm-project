@@ -25,18 +25,21 @@ export const sendMessage = async (req, res) => {
     })
 
     // Email bhejo
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: process.env.EMAIL_TO,
-      subject: `New message from ${name}`,
-      html: `
-        <h2>New Contact Message</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Phone:</strong> ${phone}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Message:</strong> ${message}</p>
-      `
-    })
+        // Email bhejo. Ruk ke nahi dekhte: fail ho to bhi message save hai aur user ko success dikhega
+    transporter
+      .sendMail({
+        from: process.env.EMAIL_USER,
+        to: process.env.EMAIL_TO,
+        subject: `New message from ${name}`,
+        html: `
+          <h2>New Contact Message</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Message:</strong> ${message}</p>
+        `
+      })
+      .catch((err) => console.log('Contact email failed:', err.message))
 
     res.status(201).json({ message: 'Message sent successfully!' })
 
