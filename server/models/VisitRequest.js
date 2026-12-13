@@ -37,13 +37,37 @@ const visitRequestSchema = new mongoose.Schema({
   }
 }, { timestamps: true })
 
+// Reference number ka counter. Document delete hone se ye kabhi peeche nahi jaata,
+// isliye FV-26-0002 jaisa number dobara nahi banta.
+const counterSchema = new mongoose.Schema({
+  _id: String,
+  seq: { type: Number, default: 0 }
+})
+const Counter = mongoose.models.Counter || mongoose.model('Counter', counterSchema)
+
 // Save hone se pehle reference number bana do, jaise FV-26-0142
-// Ye function async hai, isliye "next" callback nahi lete — bas kaam khatam hote hi apne aap aage badh jaata hai
 visitRequestSchema.pre('save', async function () {
   if (this.reference) return
+
   const year = new Date().getFullYear().toString().slice(-2)
-  const count = await mongoose.model('VisitRequest').countDocuments()
-  this.reference = `FV-${year}-${String(count + 1).padStart(4, '0')}`
+  const key = `visit-${year}`
+
+  // Counter pehli baar bana ho to database me abhi ka sabse bada number dhoondh kar wahin se shuru karo
+  const existing = await Counter.findById(key)
+  if (!existing) {
+    const last = await mongoose.model('VisitRequest')
+      .findOne({ reference: new RegExp(`^FV-${year}-`) })
+      .sort({ reference: -1 })
+    const start = last ? parseInt(last.reference.split('-')[2], 10) : 0
+    try {
+      await Counter.updateOne({ _id: key }, { $setOnInsert: { seq: start } }, { upsert: true })
+    } catch (err) {
+      if (err.code !== 11000) throw err   // do request ek saath aayein to ek ko ye error aa sakta hai, ignore
+    }
+  }
+
+  const counter = await Counter.findOneAndUpdate({ _id: key }, { $inc: { seq: 1 } }, { new: true })
+  this.reference = `FV-${year}-${String(counter.seq).padStart(4, '0')}`
 })
 
 export default mongoose.model('VisitRequest', visitRequestSchema)

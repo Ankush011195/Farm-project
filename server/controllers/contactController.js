@@ -5,6 +5,7 @@ import nodemailer from 'nodemailer'
 export const sendMessage = async (req, res) => {
   try {
     const { name, phone, email, message } = req.body
+    const topic = typeof req.body.topic === 'string' ? req.body.topic.trim().slice(0, 80) : ''
 
     // Validation
     if (!name || !phone || !email || !message) {
@@ -12,7 +13,7 @@ export const sendMessage = async (req, res) => {
     }
 
     // Database mein save karo
-    const contact = new Contact({ name, phone, email, message })
+    const contact = new Contact({ name, phone, email, topic, message})
     await contact.save()
 
     // Transporter function ke andar banao — tab .env ready hogi
@@ -23,8 +24,6 @@ export const sendMessage = async (req, res) => {
         pass: process.env.EMAIL_PASS
       }
     })
-
-    // Email bhejo
         // Email bhejo. Ruk ke nahi dekhte: fail ho to bhi message save hai aur user ko success dikhega
     transporter
       .sendMail({
@@ -33,6 +32,7 @@ export const sendMessage = async (req, res) => {
         subject: `New message from ${name}`,
         html: `
           <h2>New Contact Message</h2>
+          ${topic ? `<p><strong>Topic:</strong> ${topic}</p>` : ''}
           <p><strong>Name:</strong> ${name}</p>
           <p><strong>Phone:</strong> ${phone}</p>
           <p><strong>Email:</strong> ${email}</p>

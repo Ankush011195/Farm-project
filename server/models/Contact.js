@@ -17,6 +17,9 @@ const contactSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  topic: {
+    type: String
+  },
   isRead: {
     type: Boolean,
     default: false

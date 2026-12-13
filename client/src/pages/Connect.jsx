@@ -2,10 +2,6 @@ import { useState } from 'react'
 import axios from '../api/axios.js'
 import { Link } from 'react-router-dom'
 
-const WHATSAPP = 'https://wa.me/919614600086'
-// WhatsApp link, jisme pehle se likha hua message khulta hai
-const wa = (msg) => `${WHATSAPP}?text=${encodeURIComponent(msg)}`
-
 const wrap = 'mx-auto w-full max-w-[1140px] px-6 md:px-10'
 const eyebrow = 'text-[11px] font-bold uppercase tracking-[3px] text-[#8A6420]'
 const h2 = "font-['Fraunces',Georgia,serif] text-[34px] font-normal leading-[1.15] md:text-[40px] lg:text-[46px]"
@@ -33,12 +29,7 @@ const direct = [
 
 function Connect() {
   // Ye poora form wala hissa aapka purana code hai, bina badle
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    message: ''
-  })
+  const [formData, setFormData] = useState({ name: '', phone: '', email: '', topic: '', message: '' })
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
@@ -46,6 +37,11 @@ function Connect() {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
+  const pickTopic = (title, msg) => {
+  setFormData((prev) => ({ ...prev, topic: title, message: msg }))
+  setSuccess(false)
+  document.getElementById('write-to-us')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -54,7 +50,7 @@ function Connect() {
       setError('')
       await axios.post('/contact', formData)
       setSuccess(true)
-      setFormData({ name: '', phone: '', email: '', message: '' })
+     setFormData({ name: '', phone: '', email: '', topic: '', message: '' })
     } catch (err) {
       setError('Something went wrong, please try again')
     } finally {
@@ -72,26 +68,25 @@ function Connect() {
             How can we <em>help?</em>
           </h1>
           <p className={`${p} max-w-[620px] lg:text-lg`}>
-            Choose what you need. Each option opens WhatsApp with a ready-typed message, so the right person answers you first time.
-          </p>
+          Choose what you need and we'll take you to a short form, so the right person answers you first time.          </p>
           <div className="mt-2 grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {doors.map(([title, sub, msg]) => (
-              <a
-                key={title}
-                href={wa(msg)}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between gap-3 rounded-[18px] bg-[#EDE6D8] p-5 no-underline transition-colors hover:bg-[#E4DBC8] lg:p-6"
-              >
-                <span className="flex flex-col gap-1">
-                  <span className="text-base font-bold text-[#17261C]">{title}</span>
-                  <span className="text-[13px] text-[#4A5248]">{sub}</span>
-                </span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17261C" strokeWidth="1.6" className="shrink-0">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="13,6 19,12 13,18" />
-                </svg>
-              </a>
+              <button
+              key={title}
+              type="button"
+              onClick={() => pickTopic(title, msg)}
+              className="flex w-full items-center justify-between gap-3 rounded-[18px] bg-[#EDE6D8] p-5 text-left transition-colors hover:bg-[#E4DBC8] lg:p-6"
+            >
+              {/* span wala title/sub aur svg arrow, jaisa pehle tha */}
+              <span className="flex flex-col gap-1">
+              <span className="text-base font-bold text-[#17261C]">{title}</span>
+              <span className="text-[13px] text-[#4A5248]">{sub}</span>
+              </span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17261C" strokeWidth="1.6" className="shrink-0">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13,6 19,12 13,18" />
+             </svg>
+            </button>
             ))}
           </div>
         </div>
@@ -139,8 +134,8 @@ function Connect() {
       </section>
 
       {/* MESSAGE FORM (aapka purana form, jo server pe /contact me data bhejta hai) */}
-      <section className={`${sec} bg-[#EDE6D8]`}>
-        <div className={`${wrap} ${col} lg:grid lg:grid-cols-2 lg:gap-[72px]`}>
+          <section id="write-to-us" className={`${sec} scroll-mt-4 bg-[#EDE6D8]`}>
+          <div className={`${wrap} ${col} lg:grid lg:grid-cols-2 lg:gap-[72px]`}>
           <div className={col}>
             <span className={eyebrow}>Send a message</span>
             <h2 className={h2sm}>Or write to us here</h2>
@@ -159,6 +154,12 @@ function Connect() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+              {formData.topic && (
+                <div className="flex items-center justify-between gap-3 rounded-[14px] bg-[#F5F1E8] px-4 py-3 text-[13px]">
+                  <span><span className="text-[#6B6455]">About: </span><b>{formData.topic}</b></span>
+                  <button type="button" onClick={() => setFormData({ ...formData, topic: '' })} className="font-semibold text-[#8A6420] underline">Clear</button>
+                </div>
+              )}
               <input type="text" name="name" placeholder="Your name" value={formData.name} onChange={handleChange} required className={input} />
               <input type="text" name="phone" placeholder="Phone number" value={formData.phone} onChange={handleChange} required className={input} />
               <input type="email" name="email" placeholder="Email address" value={formData.email} onChange={handleChange} required className={input} />
