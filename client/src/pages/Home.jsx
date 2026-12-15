@@ -8,7 +8,7 @@ function Home() {
       {/* Hero Section */}
       <section className='relative px-6 md:px-[72px] pt-28 pb-16 md:pt-32 md:pb-24 overflow-hidden min-h-[600px] md:min-h-[900px] flex items-end bg-[#17261C]'>
         <video
-          src='/Hero-video.mp4'
+          src='/Herovideo2.mp4'
           autoPlay
           loop
           muted
