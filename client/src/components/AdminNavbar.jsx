@@ -15,7 +15,7 @@ function AdminNavbar() {
 
   const handleLogout = () => {
     localStorage.removeItem('token')
-    navigate('/admin/login')
+    navigate('/', { replace: true })
   }
 
   return (
