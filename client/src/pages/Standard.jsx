@@ -108,7 +108,7 @@ export default function Standard() {
       </section>
 
       {/* LAB REPORTS */}
-      <section className={sec}>
+      {/* <section className={sec}>
         <div className={`${wrap} ${col}`}>
           <span className={eyebrow}>Latest results</span>
           <h2 className={h2sm}>Lab reports</h2>
@@ -127,7 +127,7 @@ export default function Standard() {
   Report to be announced
 </button>
         </div>
-      </section>
+      </section> */}
     </main>
   )
 }
